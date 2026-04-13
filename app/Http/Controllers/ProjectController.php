@@ -8,7 +8,8 @@ use App\Models\Project;
 class ProjectController extends Controller
 {
     public function index() {
-        return Project::with('manager', 'freelancers')->get();
+        $projects = Project::with('manager', 'freelancers')->get();
+        return view('projects.index',compact('projects'));
     }
 
     public function store(Request $request) {

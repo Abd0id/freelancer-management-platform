@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 class LoginController extends Controller
 {
 
-    public function showLoginForm()
+    public function index()
     {
         return view('login');
     }
@@ -32,14 +32,14 @@ class LoginController extends Controller
         if ($user->role === 'admin') {
             return redirect('/admin');
         } else {
-            return redirect('/');
+            return redirect('/dashboard');
         }
     }
 
-    
+
     public function logout(Request $request)
     {
-        auth()->logout();
+        Auth::logout();
         return redirect('/login');
     }
 }
