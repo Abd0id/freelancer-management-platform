@@ -17,12 +17,7 @@ class CheckRole
     public function handle(Request $request, Closure $next, ...$roles): Response
     {
 
-        if (!Auth::check()) {
-            return redirect('login');
-        }
-
         $user = Auth::user();
-        // dd('My Role is: ' . $user->role, 'Allowed Roles are:', $roles);
 
         if (!in_array($user->role, $roles)) {
             abort(403, 'Accès interdit ! Vous n\'avez pas les permissions nécessaires.');

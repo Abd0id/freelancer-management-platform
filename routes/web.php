@@ -35,6 +35,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
     Route::get('/users/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::get('/users/store', [UserController::class, 'store'])->name('users.store');
+    Route::get('/users/update', [UserController::class, 'update'])->name('users.update');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
