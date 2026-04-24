@@ -116,7 +116,7 @@
             </div>
             <p class="text-gray-500 font-medium">No projects yet</p>
             <p class="text-gray-600 text-sm mt-1">Create your first project to get started</p>
-            <a href="/projects/create" class="mt-5 text-sm text-amber-400 hover:text-amber-300 font-medium transition-colors">+ Create Project</a>
+            <a href="{{ route('project.create') }}" class="mt-5 text-sm text-amber-400 hover:text-amber-300 font-medium transition-colors">+ Create Project</a>
         </div>
         @endforelse
 

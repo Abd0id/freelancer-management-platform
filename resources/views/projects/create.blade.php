@@ -35,7 +35,7 @@
 
     {{-- Form Card --}}
     <div class="bg-[#111827] border border-white/5 rounded-2xl p-8">
-        <form method="POST" action="/projects" class="space-y-6">
+        <form method="POST" action="{{ route('project.store') }}" class="space-y-6">
             @csrf
 
             {{-- Project Name --}}

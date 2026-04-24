@@ -1,6 +1,9 @@
 <?php
 
-use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\FreelancerController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -22,16 +25,29 @@ Route::post('/register', [RegisterController::class, 'register'])->name('registe
 
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
+
     Route::get('/projects', [ProjectController::class, 'index'])->name('project.index');
+    Route::get('/projects/create', [ProjectController::class, 'create'])->name('project.create');
+    Route::post('/projects/store', [ProjectController::class, 'store'])->name('project.store');
+    Route::get('/payment', [PaymentController::class, 'index'])->name('payment.index');
+
+
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
+    Route::get('/users/edit', [UserController::class, 'edit'])->name('users.edit');
+});
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('admin/dashboard', [AdminController::class, 'index'])->name('admin.index');
 
 
 
-    Route::get('/projects/create', function () {
-        return view('projects.create');
-    });
 
-    Route::get('/users', function () {
-        return view('users.index');
-    });
+});
+Route::middleware(['auth', 'role:freelancer'])->group(function () {
+
+    Route::get('freelancer/dashboard', [FreelancerController::class, 'index'])->name('freelancer.index');
+
+
+
 });

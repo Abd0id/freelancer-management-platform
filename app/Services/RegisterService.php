@@ -20,11 +20,6 @@ class RegisterService
             'password' => Hash::make($data['password']),
             'role' => $data['role'],
         ]);
-
-        // to login the new user automatically, without needing the user to login after the sign up
-        if ($newUser) {
-            Auth::login($newUser);
-        }
         
     }
 

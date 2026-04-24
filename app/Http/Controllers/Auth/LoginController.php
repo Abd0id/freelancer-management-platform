@@ -11,7 +11,11 @@ class LoginController extends Controller
 
     public function index()
     {
-        return view('login');
+        if(!Auth::user()){
+            return view('login');
+        }else{
+            return redirect('/'.Auth::user()->role.'/dashboard');
+        }
     }
     public function login(Request $request)
     {
@@ -29,11 +33,8 @@ class LoginController extends Controller
 
         $user = Auth::user();
 
-        if ($user->role === 'admin') {
-            return redirect('/admin');
-        } else {
-            return redirect('/dashboard');
-        }
+        return redirect('/'.$user->role.'/dashboard');
+
     }
 
 

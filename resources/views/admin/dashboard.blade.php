@@ -28,7 +28,7 @@
                 </div>
                 <span class="text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">Active</span>
             </div>
-            <p class="text-3xl font-bold text-white mb-1">—</p>
+            <p class="text-3xl font-bold text-white mb-1">{{ $projects->count() }}</p>
             <p class="text-sm text-gray-500">Active Projects</p>
         </div>
 
@@ -41,8 +41,8 @@
                 </div>
                 <span class="text-xs font-medium text-amber-400 bg-amber-400/10 px-2 py-1 rounded-full">Total</span>
             </div>
-            <p class="text-3xl font-bold text-white mb-1">—</p>
-            <p class="text-sm text-gray-500">Active Freelancers</p>
+            <p class="text-3xl font-bold text-white mb-1">{{ $users->count() }}</p>
+            <p class="text-sm text-gray-500">Active Users</p>
         </div>
 
         <div class="bg-[#111827] border border-white/5 rounded-2xl p-6 hover:border-amber-400/20 transition-all duration-300 group">
@@ -54,7 +54,7 @@
                 </div>
                 <span class="text-xs font-medium text-orange-400 bg-orange-400/10 px-2 py-1 rounded-full">Pending</span>
             </div>
-            <p class="text-3xl font-bold text-white mb-1">—</p>
+            <p class="text-3xl font-bold text-white mb-1">{{ $payments->count() }}</p>
             <p class="text-sm text-gray-500">Pending Payments</p>
         </div>
     </div>

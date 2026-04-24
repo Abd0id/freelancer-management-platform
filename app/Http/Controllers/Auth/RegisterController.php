@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Services\RegisterService;
+use Illuminate\Container\Attributes\Auth;
 use Illuminate\Http\Request;
 
 class RegisterController extends Controller
@@ -28,7 +29,7 @@ class RegisterController extends Controller
             $service->register($validData);
 
 
-            return redirect('/');
+            return redirect('/login');
         } catch (\Exception) {
             return back()->with('error', 'Something went wrong.');
         }
