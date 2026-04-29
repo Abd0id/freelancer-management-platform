@@ -5,15 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login – FreelanceHub</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <script>
-        (function(){var s=localStorage.getItem('fh-theme');if(s){document.documentElement.setAttribute('data-theme',s);}else if(window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.setAttribute('data-theme','light');}})();
-    </script>
+
     <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
 </head>
 
 <body class="bg-pattern min-h-screen flex items-center justify-center px-4" style="background-color: var(--bg-base);">
 
-    {{-- Theme toggle (top-right) --}}
     <div class="fixed top-4 right-4 z-50">
         <button data-theme-toggle aria-label="Toggle theme" class="theme-toggle">
             <svg class="icon-moon w-4 h-4" style="color: var(--text-secondary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -27,7 +24,6 @@
 
     <div class="w-full max-w-md">
 
-        {{-- Logo --}}
         <div class="text-center mb-10">
             <div class="inline-flex items-center gap-3 mb-6">
                 <div class="w-10 h-10 bg-amber-400 rounded-xl flex items-center justify-center">
@@ -41,7 +37,6 @@
             <p class="mt-2 text-sm" style="color: var(--text-secondary);">Sign in to your account to continue</p>
         </div>
 
-        {{-- Card --}}
         <div class="rounded-3xl p-8 shadow-2xl" style="background-color: var(--bg-surface); border: 1px solid var(--border); box-shadow: var(--shadow-card);">
 
             @if ($errors->any())
@@ -59,7 +54,7 @@
             </div>
             @endif
 
-            <form action="/login" method="POST" class="space-y-5">
+            <form action="{{ route('login') }}" method="POST" class="space-y-5">
                 @csrf
 
                 <div class="space-y-1.5">
@@ -70,15 +65,10 @@
                 <div class="space-y-1.5">
                     <div class="flex items-center justify-between">
                         <label class="block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Password</label>
-                        <a href="/forgot-password" class="text-xs text-amber-500 hover:text-amber-400 transition-colors">Forgot password?</a>
                     </div>
                     <input type="password" name="password" placeholder="••••••••" required class="input-field w-full px-4 py-3 rounded-xl text-sm">
                 </div>
 
-                <div class="flex items-center gap-3 pt-1">
-                    <input type="checkbox" name="remember" id="remember" class="w-4 h-4 rounded text-amber-400 focus:ring-amber-400/30" style="border-color: var(--border); background-color: var(--input-bg);">
-                    <label for="remember" class="text-sm" style="color: var(--text-secondary);">Remember me for 30 days</label>
-                </div>
 
                 <button type="submit" class="btn-primary w-full py-3 rounded-xl font-semibold text-sm tracking-wide mt-2">
                     Sign in to Dashboard
@@ -89,7 +79,7 @@
 
         <p class="text-center text-sm mt-6" style="color: var(--text-muted);">
             Don't have an account?
-            <a href="/register" class="text-amber-500 hover:text-amber-400 font-medium transition-colors ml-1">Create one →</a>
+            <a href="{{ route('register.index') }}" class="text-amber-500 hover:text-amber-400 font-medium transition-colors ml-1">Create one →</a>
         </p>
 
     </div>

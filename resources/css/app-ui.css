@@ -283,3 +283,29 @@ html[data-theme="light"] .divide-white\/\[0\.04\] > * + * {
   50%       { transform: translateY(-8px); }
 }
 .float { animation: float 4s ease-in-out infinite; }
+
+/* ---------- Theme toggle pill (inside dropdown) ---------- */
+.theme-pill {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+/* default (dark) */
+:root {
+  --pill-pos: 0.125rem;
+}
+
+/* light mode → move right */
+html[data-theme="light"] {
+  --pill-pos: 1.25rem;
+}
+html[data-theme="light"] .theme-pill {
+  background: rgba(245,158,11,0.15);
+  border-color: rgba(245,158,11,0.3);
+}
+.theme-pill-dot {
+  transition: left 0.2s ease;
+}
+html[data-theme="light"] .theme-pill-dot {
+  background: #f59e0b;
+}

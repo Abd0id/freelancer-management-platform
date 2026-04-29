@@ -13,10 +13,26 @@ class ProjectController extends Controller
         $projects = Project::with('manager', 'freelancers')->get();
         return view('projects.index', compact('projects'));
     }
-    
+    public function mine()
+    {
+        $projects = Project::where('manager_id', Auth::user()->id)->with('freelancers')->get();
+        return view('projects.my_projects', compact('projects'));
+    }
+    public function show($id)
+    {
+        $project = Project::find($id);
+        return view('projects.show', compact('project'));
+    }
+
     public function create()
     {
         return view('projects.create');
+    }
+    public function edit($id)
+    {
+        $project = Project::find($id);
+
+        return view('projects.edit', compact('project'));
     }
 
     public function store(Request $request)
@@ -41,21 +57,19 @@ class ProjectController extends Controller
 
     }
 
-    public function show($id)
-    {
-        return Project::with('freelancers', 'deliverables')->findOrFail($id);
-    }
-
     public function update(Request $request, $id)
     {
         $project = Project::findOrFail($id);
         $project->update($request->all());
-        return $project;
+        return redirect()->back()->with('success', 'Data saved successfully!');
     }
 
     public function destroy($id)
     {
-        return Project::destroy($id);
+        Project::destroy($id);
+        return redirect()->back()->with('success', 'Data deleted successfully!');
+
+
     }
 
     public function assignFreelancer(Request $request, $id)

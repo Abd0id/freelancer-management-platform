@@ -8,12 +8,14 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ManagerController;
+use App\Http\Controllers\DeliverableController;
 // use App\Http\Controllers\;
 
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('welcome');
 
 
 Route::get('/login', [LoginController::class, 'index'])->name('login.index');
@@ -23,34 +25,55 @@ Route::post('/login', [LoginController::class, 'login'])->name('login');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::post('/register', [RegisterController::class, 'register'])->name('register');
 
-
-Route::middleware(['auth', 'role:freelancer,manager'])->group(function () {
+Route::middleware(['auth', 'role:manager,freelancer'])->group(function () {
 
     Route::get('/projects', [ProjectController::class, 'index'])->name('project.index');
-    Route::post('/projects/create', [ProjectController::class, 'create'])->name('project.create');
-    Route::post('/projects/store', [ProjectController::class, 'store'])->name('project.store');
-    Route::patch('/projects/update', [ProjectController::class, 'update'])->name('project.update');
-    Route::delete('/projects/destroy', [ProjectController::class, 'destroy'])->name('project.destroy');
-    Route::patch('/projects/assignFreelancer', [ProjectController::class, 'assignFreelancer'])->name('project.assignFreelancer');
-
-    Route::get('/payment', [PaymentController::class, 'index'])->name('payment.index');
-
+    Route::get('/projects/project/{id}', [ProjectController::class, 'show'])->name('project.show');
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
-    Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
+    Route::get('/payment', [PaymentController::class, 'index'])->name('payment.index');
+    Route::get('delivrables', [DeliverableController::class, 'index'])->name('delivrables.index');
+
+});
+
+
+
+
+Route::middleware(['auth', 'role:manager'])->group(function () {
+
+    Route::get('/projects/mine', [ProjectController::class, 'mine'])->name('project.mine');
+    Route::get('delivrables/create', [DeliverableController::class, 'create'])->name('delivrables.create');
+
+
+    Route::get('/projects/create', [ProjectController::class, 'create'])->name('project.create');
+    Route::get('/projects/edit/{id}', [ProjectController::class, 'edit'])->name('project.edit');
+
+    Route::post('/projects/store', [ProjectController::class, 'store'])->name('project.store');
+
+    Route::put('/projects/update/{id}', [ProjectController::class, 'update'])->name('project.update');
+    Route::put('/projects/assignFreelancer', [ProjectController::class, 'assignFreelancer'])->name('project.assignFreelancer');
+
+    Route::delete('/projects/destroy/{id}', [ProjectController::class, 'destroy'])->name('project.destroy');
+
+
     Route::get('/users/edit', [UserController::class, 'edit'])->name('users.edit');
-    
-    Route::post('/users/store', [UserController::class, 'store'])->name('users.store');
-    Route::patch('/users/update', [UserController::class, 'update'])->name('users.update');
-    Route::patch('/users/destroy', [UserController::class, 'destroy'])->name('users.destroy');
+
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::put('/users/update', [UserController::class, 'update'])->name('users.update');
+    Route::put('/users/destroy', [UserController::class, 'destroy'])->name('users.destroy');
     Route::get('admin/dashboard', [AdminController::class, 'index'])->name('admin.index');
 });
 
 Route::middleware(['auth', 'role:freelancer'])->group(function () {
 
     Route::get('freelancer/dashboard', [FreelancerController::class, 'index'])->name('freelancer.index');
+
+
+});
+Route::middleware(['auth', 'role:manager'])->group(function () {
+
+    Route::get('manager/dashboard', [ManagerController::class, 'index'])->name('manager.index');
 
 
 });

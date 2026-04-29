@@ -5,10 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register – FreelanceHub</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <script>
-        (function(){var s=localStorage.getItem('fh-theme');if(s){document.documentElement.setAttribute('data-theme',s);}else if(window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.setAttribute('data-theme','light');}})();
-    </script>
-    <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
 </head>
 
 <body class="bg-pattern min-h-screen flex items-center justify-center px-4 py-12" style="background-color: var(--bg-base);">
@@ -57,7 +53,7 @@
             </div>
             @endif
 
-            <form action="/register" method="POST" class="space-y-5">
+            <form action="{{ route('register') }}" method="POST" class="space-y-5">
                 @csrf
 
                 <div class="space-y-1.5">
@@ -117,11 +113,10 @@
 
         <p class="text-center text-sm mt-6" style="color: var(--text-muted);">
             Already have an account?
-            <a href="/login" class="text-amber-500 hover:text-amber-400 font-medium transition-colors ml-1">Sign in →</a>
+            <a href="{{ route('login.index') }}" class="text-amber-500 hover:text-amber-400 font-medium transition-colors ml-1">Sign in →</a>
         </p>
 
     </div>
 
-    <script src="{{ asset('js/app-ui.js') }}"></script>
 </body>
 </html>

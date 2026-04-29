@@ -19,12 +19,11 @@
                     </svg>
                     Add User
                 </a>
-            @elseif (Auth::user()->role === 'freelancer')
+                @endif
                 <div>
                     <p class="text-amber-400 text-sm font-medium tracking-widest uppercase mb-1">Management</p>
                     <h2 style="font-family:'Playfair Display',serif;" class="text-4xl font-bold text-white">Users</h2>
                 </div>
-            @endif
         </div>
 
         {{-- Role Filter Tabs --}}
