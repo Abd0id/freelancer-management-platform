@@ -43,24 +43,13 @@
         </button>
     </div>
 
-    {{-- Alerts --}}
-    @if(session('success'))
-    <div class="flex items-center gap-3 rounded-xl px-4 py-3" style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2);">
-        <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
-        <p class="text-sm text-emerald-400">{{ session('success') }}</p>
-    </div>
-    @endif
-    @if($errors->any())
-    <div class="rounded-xl p-4" style="background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2);">
-        <ul class="space-y-1">@foreach($errors->all() as $e)<li class="text-sm text-red-400">{{ $e }}</li>@endforeach</ul>
-    </div>
-    @endif
 
     {{-- Personal Info Tab --}}
     <div id="panel-info">
         <div class="rounded-2xl p-8" style="background:var(--bg-surface); border:1px solid var(--border);">
             <form method="POST" action="{{ route('profile.update') }}" class="space-y-6">
-                @csrf @method('PUT')
+                @csrf 
+                @method('PUT')
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="space-y-1.5">

@@ -14,10 +14,11 @@ return new class extends Migration
         Schema::create('deliverables', function (Blueprint $table) {
     $table->id();
     $table->foreignId('project_id')->constrained()->onDelete('cascade');
-    $table->foreignId('freelancer_id')->constrained('users')->onDelete('cascade');
-    $table->text('file_path');
+    $table->foreignId('freelancer_id')->constrained('users');
+    $table->string('file_path');
+    $table->string('title')->nullable();
     $table->text('description')->nullable();
-    $table->enum('status', ['submitted', 'approved', 'rejected'])->default('submitted');
+    $table->enum('status', ['pending','submitted', 'approved', 'rejected'])->default('pending');
 
     $table->timestamps();
 });

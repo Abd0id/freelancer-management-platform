@@ -33,12 +33,23 @@
                 <a href="{{ route(Auth::user()->role . '.index') }}"
                     class="nav-link text-sm font-medium pb-0.5 transition-colors"
                     style="color: var(--text-secondary);">Dashboard</a>
-                <a href="{{ route('project.mine') }}" class="nav-link text-sm font-medium pb-0.5 transition-colors"
+                    @if (Auth::user()->role == 'manager')
+                    
+                    <a href="{{ route('project.mine') }}" class="nav-link text-sm font-medium pb-0.5 transition-colors"
                     style="color: var(--text-secondary);">My Projects</a>
-                <a href="{{ route('users.index') }}" class="nav-link text-sm font-medium pb-0.5 transition-colors"
+                    <a href="{{ route('users.index') }}" class="nav-link text-sm font-medium pb-0.5 transition-colors"
                     style="color: var(--text-secondary);">Users</a>
-                <a href="{{ route('payment.index') }}" class="nav-link text-sm font-medium pb-0.5 transition-colors"
+                    <a href="{{ route('payment.index') }}" class="nav-link text-sm font-medium pb-0.5 transition-colors"
                     style="color: var(--text-secondary);">Payments</a>
+                    @elseif(Auth::user()->role == 'freelancer')
+                                        <a href="{{ route('project.mine') }}" class="nav-link text-sm font-medium pb-0.5 transition-colors"
+                    style="color: var(--text-secondary);">My Projects</a>
+                    <a href="{{ route('users.index') }}" class="nav-link text-sm font-medium pb-0.5 transition-colors"
+                    style="color: var(--text-secondary);">Users</a>
+                    <a href="{{ route('payment.index') }}" class="nav-link text-sm font-medium pb-0.5 transition-colors"
+                    style="color: var(--text-secondary);">Deliverables</a>
+                    @endif
+
             </nav>
 
             {{-- Avatar dropdown (single control for everything) --}}
@@ -83,7 +94,8 @@
                         {{-- User info header --}}
                         <div class="px-4 py-3.5" style="border-bottom:1px solid var(--border);">
                             <p class="text-sm font-semibold truncate" style="color:var(--text-primary);">
-                                {{ Auth::user()->name }}</p>
+                                {{ Auth::user()->name }}
+                            </p>
                             <p class="text-xs truncate mt-0.5" style="color:var(--text-muted);">{{ Auth::user()->email }}
                             </p>
                             <span data-role-badge="{{ Auth::user()->role }}"
@@ -129,8 +141,7 @@
                         <div class="py-1.5">
 
                             {{-- Notifications --}}
-                            <a href=""
-                                class="flex items-center gap-3 px-4 py-2.5 text-sm transition-colors"
+                            <a href="" class="flex items-center gap-3 px-4 py-2.5 text-sm transition-colors"
                                 style="color:var(--text-secondary);"
                                 onmouseover="this.style.background='var(--bg-elevated)';this.style.color='var(--text-primary)'"
                                 onmouseout="this.style.background='transparent';this.style.color='var(--text-secondary)'">
@@ -149,8 +160,7 @@
                             </a>
 
                             {{-- Profile --}}
-                            <a href=""
-                                class="flex items-center gap-3 px-4 py-2.5 text-sm transition-colors"
+                            <a href="" class="flex items-center gap-3 px-4 py-2.5 text-sm transition-colors"
                                 style="color:var(--text-secondary);"
                                 onmouseover="this.style.background='var(--bg-elevated)';this.style.color='var(--text-primary)'"
                                 onmouseout="this.style.background='transparent';this.style.color='var(--text-secondary)'">
@@ -194,6 +204,16 @@
     </header>
 
     <main class="flex-1 max-w-7xl mx-auto w-full px-6 py-10">
+        @if(session('success'))
+            <div class="flex items-center gap-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-4 py-3">
+                <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
+                        clip-rule="evenodd" />
+                </svg>
+                <p class="text-sm text-emerald-400">{{ session('success') }}</p>
+            </div>
+        @endif
         @yield('content')
     </main>
 

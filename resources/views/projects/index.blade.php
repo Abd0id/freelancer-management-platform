@@ -22,16 +22,6 @@
             @endif
         </div>
 
-        @if(session('success'))
-            <div class="flex items-center gap-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-4 py-3">
-                <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd"
-                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                        clip-rule="evenodd" />
-                </svg>
-                <p class="text-sm text-emerald-400">{{ session('success') }}</p>
-            </div>
-        @endif
 
         <div class="bg-[#111827] border border-white/5 rounded-2xl overflow-hidden">
 

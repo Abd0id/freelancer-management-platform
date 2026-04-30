@@ -28,10 +28,12 @@ Route::post('/register', [RegisterController::class, 'register'])->name('registe
 Route::middleware(['auth', 'role:manager,freelancer'])->group(function () {
 
     Route::get('/projects', [ProjectController::class, 'index'])->name('project.index');
-    Route::get('/projects/project/{id}', [ProjectController::class, 'show'])->name('project.show');
+    Route::get('/projects/{id}', [ProjectController::class, 'show'])->name('project.show');
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::get('/payment', [PaymentController::class, 'index'])->name('payment.index');
-    Route::get('delivrables', [DeliverableController::class, 'index'])->name('delivrables.index');
+    Route::get('delivrables/{id}', [DeliverableController::class, 'index'])->name('delivrables.index');
+    Route::post('delivrables/store/{id}', [DeliverableController::class, 'store'])->name('delivrables.store');
+    Route::get('/my_projects', [ProjectController::class, 'mine'])->name('project.mine');
 
 });
 
@@ -40,8 +42,7 @@ Route::middleware(['auth', 'role:manager,freelancer'])->group(function () {
 
 Route::middleware(['auth', 'role:manager'])->group(function () {
 
-    Route::get('/projects/mine', [ProjectController::class, 'mine'])->name('project.mine');
-    Route::get('delivrables/create', [DeliverableController::class, 'create'])->name('delivrables.create');
+    Route::get('delivrables/create/{id}', [DeliverableController::class, 'create'])->name('delivrables.create');
 
 
     Route::get('/projects/create', [ProjectController::class, 'create'])->name('project.create');

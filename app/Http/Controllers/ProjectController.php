@@ -15,7 +15,10 @@ class ProjectController extends Controller
     }
     public function mine()
     {
-        $projects = Project::where('manager_id', Auth::user()->id)->with('freelancers')->get();
+        // $projects = Project::where('manager_id', Auth::user()->id)->with('freelancers')->get();
+        $freelancer = Auth::user(); 
+
+        $projects = $freelancer->projects;
         return view('projects.my_projects', compact('projects'));
     }
     public function show($id)
@@ -61,7 +64,7 @@ class ProjectController extends Controller
     {
         $project = Project::findOrFail($id);
         $project->update($request->all());
-        return redirect()->back()->with('success', 'Data saved successfully!');
+        return redirect()->back()->with('success', 'Data updated successfully!');
     }
 
     public function destroy($id)

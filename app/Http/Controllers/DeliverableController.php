@@ -8,20 +8,34 @@ use App\Models\Deliverable;
 
 class DeliverableController extends Controller
 {
-    public function index(){
-        $deliverables = Deliverable::all();
-        return view('delivrebales.index',compact('deliverables'));
+    public function index($id)
+    {
+        $deliverables = Deliverable::where('project_id', $id)->get();
+        return view('delivrebales.index', compact('deliverables', 'id'));
     }
-    public function create(){
-        $deliverables = Deliverable::all();
-        $project = Project::find(3);
-        return view('delivrebales.create',compact('deliverables','project'));
+    public function create($id)
+    {
+        $project = Project::find($id);
+        return view('delivrebales.create', compact('project'));
     }
-    public function store(Request $request) {
-        return Deliverable::create($request->all());
+    public function store(Request $request, $id)
+    {
+        $request->validate([
+            'file' => 'required|file|max:2048|mimes:pdf'
+        ]);
+        $path = $request->file('file')->store('uploads', 'public');
+
+        Deliverable::create([
+            'project_id' => $id,
+            'freelancer_id' => $request->freelancer_id,
+            'file_path' => $path,
+        ]);
+
+        return redirect()->back()->with('success', 'Data saved successfully!');
     }
 
-    public function updateStatus(Request $request, $id) {
+    public function updateStatus(Request $request, $id)
+    {
         $d = Deliverable::findOrFail($id);
         $d->status = $request->status;
         $d->save();

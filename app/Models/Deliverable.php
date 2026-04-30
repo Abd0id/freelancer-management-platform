@@ -13,6 +13,6 @@ class Deliverable extends Model
     }
 
     public function freelancer() {
-        return $this->belongsTo(User::class, 'freelancer_id');
+        return $this->belongsTo(User::class);
     }
 }

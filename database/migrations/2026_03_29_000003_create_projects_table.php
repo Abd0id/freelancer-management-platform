@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->text('description')->nullable();
             $table->date('start_date');
             $table->date('end_date');
-            $table->enum('status', ['pending', 'in_progress', 'completed'])->default('pending');
+            $table->enum('status', ['pending', 'in progress', 'completed','cancelled'])->default('pending');
             $table->foreignId('manager_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();
         });
